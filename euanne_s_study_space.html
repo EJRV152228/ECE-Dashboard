@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euanne’s Study Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #fff8fb;
+      --surface: #ffffff;
+      --blush: #ffe9f1;
+      --blush-soft: #fff2f7;
+      --rose: #c85a84;
+      --rose-dark: #973d60;
+      --ink: #412f38;
+      --muted: #84707a;
+      --border: #f3dce5;
+      --shadow: 0 10px 30px rgba(151, 61, 96, 0.06);
+      --f2f-bg: #f5eeff;
+      --f2f-ink: #6f3ca6;
+      --rest-bg: #eaf7f0;
+      --rest-ink: #2c7852;
+    }
+    * { box-sizing: border-box; }
+    body, button, input, textarea, select {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Nunito", sans-serif; }
+    button, a, input, textarea, select { outline-offset: 2px; }
+    :focus-visible { outline: 2.5px solid var(--rose); }
+
+    .shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* ===== Minimal Header ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--rose-dark);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #fbd2e2, #f5b4ce);
+      color: var(--rose-dark);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand-mark svg { width: 17px; height: 17px; }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .countdown-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blush);
+      color: var(--rose-dark);
+      border: 1px solid #f4d3e0;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .countdown-chip:hover { background: #ffdce9; }
+    .countdown-chip svg { width: 13px; height: 13px; }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--rose-dark);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--blush-soft); }
+    .icon-btn svg { width: 16px; height: 16px; }
+
+    /* ===== Clean 3-Tab Pill Switcher ===== */
+    .tabs {
+      display: inline-flex;
+      background: #fae9f0;
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+      margin-bottom: 24px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #7c5c6b;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .tab-btn svg { width: 15px; height: 15px; }
+    .tab-btn:hover { color: var(--rose-dark); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--rose-dark);
+      box-shadow: 0 3px 10px rgba(151, 61, 96, 0.1);
+    }
+
+    .view-panel { display: none; }
+    .view-panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== TAB 1: TODAY ===== */
+    .greeting {
+      margin-bottom: 18px;
+    }
+    .greeting h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.15;
+      color: #5c3145;
+      margin-bottom: 4px;
+    }
+    .greeting p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .today-card {
+      padding: 24px;
+      margin-bottom: 22px;
+      background: linear-gradient(150deg, #fff2f7 0%, #ffffff 55%);
+      border: 1px solid #f0cad9;
+    }
+    .today-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #ffffff;
+    }
+    .badge-type {
+      background: var(--blush);
+      color: var(--rose-dark);
+      text-transform: none;
+      letter-spacing: 0;
+      font-size: 12px;
+    }
+    .badge-type.is-f2f { background: var(--f2f-bg); color: var(--f2f-ink); }
+    .badge-type.is-rest { background: var(--rest-bg); color: var(--rest-ink); }
+
+    .today-title {
+      font-size: 22px;
+      color: #532c3f;
+      margin: 0 0 16px;
+      line-height: 1.25;
+    }
+
+    .reminder-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .reminder-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .reminder-row:hover { border-color: #e3b2c5; }
+    .reminder-row.is-done {
+      background: #fff9fb;
+      opacity: 0.72;
+    }
+    .reminder-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--rose);
+      margin: 2px 0 0;
+      flex: none;
+      cursor: pointer;
+    }
+    .reminder-body { min-width: 0; flex: 1; }
+    .reminder-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ffe6ef;
+      color: var(--rose-dark);
+    }
+    .tag-mode {
+      background: #f6ecf1;
+      color: #705261;
+    }
+    .reminder-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+    }
+    .reminder-row.is-done .reminder-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .today-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      background: var(--rose);
+      color: #ffffff;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--rose-dark); }
+    .btn svg { width: 15px; height: 15px; }
+    .btn-soft {
+      background: var(--blush);
+      color: var(--rose-dark);
+    }
+    .btn-soft:hover { background: #ffd8e6; }
+    .btn-text {
+      background: transparent;
+      color: var(--rose-dark);
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-text:hover { background: var(--blush-soft); }
+
+    /* This Week at a Glance Strip (on Today view) */
+    .week-glance-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .wg-tile {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .wg-tile:hover {
+      border-color: #df9db7;
+      transform: translateY(-1px);
+    }
+    .wg-tile.is-f2f { background: #fbf8ff; border-color: #eadcf8; }
+    .wg-tile.is-rest { background: #f6fcf9; border-color: #d6eee1; }
+    .wg-tile.is-today {
+      border: 2px solid var(--rose);
+      background: #fff3f8;
+      box-shadow: 0 4px 12px rgba(200, 90, 132, 0.12);
+    }
+    .wg-day {
+      font-family: "Nunito", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .wg-tile.is-today .wg-day { color: var(--rose-dark); }
+    .wg-mode {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--rose);
+    }
+    .wg-tile.is-f2f .wg-mode { color: var(--f2f-ink); }
+    .wg-tile.is-rest .wg-mode { color: var(--rest-ink); }
+    .wg-subs {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .wg-task {
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    @media (max-width: 680px) {
+      .week-glance-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 440px) {
+      .week-glance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Quick Links Compact Row */
+    .section-row-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-row-head h2 {
+      font-size: 16px;
+      color: #573748;
+      margin: 0;
+    }
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .qlink-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      transition: all 0.15s;
+      cursor: pointer;
+    }
+    .qlink-card:hover {
+      border-color: #df9db7;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(151, 61, 96, 0.08);
+    }
+    .qlink-card.is-empty {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+    .qlink-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--blush-soft);
+      color: var(--rose);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .qlink-icon svg { width: 17px; height: 17px; }
+    .qlink-text { min-width: 0; flex: 1; }
+    .qlink-title {
+      font-family: "Nunito", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: #533747;
+    }
+    .qlink-sub {
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Compact Overall Progress Strip */
+    .progress-strip {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .progress-strip:hover { border-color: #df9db7; }
+    .progress-strip-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .progress-strip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #573748;
+    }
+    .track {
+      height: 8px;
+      border-radius: 99px;
+      background: #f8e3eb;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #df84a7, var(--rose));
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    /* ===== TAB 2: SCHEDULE ===== */
+    .schedule-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .schedule-header h2 {
+      font-size: 20px;
+      margin: 0;
+      color: #573748;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .week-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .week-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+      width: 100%;
+    }
+    .week-row:hover { border-color: #df9db7; }
+    .week-row.is-selected {
+      border: 2px solid var(--rose);
+      background: #fff5f9;
+    }
+    .week-row-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .week-day-name {
+      font-family: "Nunito", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #533747;
+      min-width: 92px;
+    }
+    .today-pill-sm {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--rose);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .week-subs {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .week-sub-task {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .type-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blush);
+      color: var(--rose-dark);
+      white-space: nowrap;
+      flex: none;
+    }
+    .type-pill.is-f2f { background: var(--f2f-bg); color: var(--f2f-ink); }
+    .type-pill.is-rest { background: var(--rest-bg); color: var(--rest-ink); }
+
+    .editor-card {
+      padding: 20px;
+      background: #fffafd;
+    }
+    .editor-card h3 {
+      font-size: 15px;
+      margin: 0 0 12px;
+      color: #573748;
+    }
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* ===== TAB 3: COURSES (Accordions) ===== */
+    .accordion-list {
+      display: grid;
+      gap: 12px;
+    }
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(151, 61, 96, 0.04);
+    }
+    .acc-header {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s;
+    }
+    .acc-header:hover { background: #fff9fb; }
+    .acc-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+    .acc-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .acc-code {
+      font-family: "Nunito", sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #533747;
+    }
+    .acc-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .acc-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+    .acc-count {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      background: var(--blush-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .acc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .acc-card.is-open .acc-chevron { transform: rotate(180deg); }
+    .acc-body {
+      display: none;
+      padding: 0 20px 20px;
+      border-top: 1px solid #f7e6ed;
+    }
+    .acc-card.is-open .acc-body { display: block; }
+
+    .course-list {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .course-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fff9fb;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .course-row:hover { background: var(--blush-soft); }
+    .course-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--rose);
+      margin: 2px 0 0;
+      flex: none;
+      cursor: pointer;
+    }
+    .course-row.is-done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .notes-grid {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px dashed #edd2dd;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6e5260;
+      margin-bottom: 5px;
+    }
+    input[type="url"],
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #ead6df;
+      border-radius: 10px;
+      background: #fffafd;
+      padding: 9px 12px;
+      color: var(--ink);
+      font-size: 13px;
+      min-height: 38px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(200, 90, 132, 0.14);
+      outline: none;
+    }
+
+    /* ===== Modals ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(65, 47, 56, 0.42);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(65, 47, 56, 0.22);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .modal-head h3 {
+      font-size: 18px;
+      color: #533747;
+      margin: 0;
+    }
+    .modal-stack {
+      display: grid;
+      gap: 12px;
+    }
+    .modal-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 6px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #5c3145;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(92, 49, 69, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #a38b96;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 580px) {
+      .shell { padding: 18px 14px 48px; }
+      .quick-links-grid, .editor-grid { grid-template-columns: 1fr; }
+      .week-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .week-row-left { flex-direction: column; align-items: flex-start; gap: 2px; }
+      .tabs { max-width: 100%; }
+      .today-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Minimal Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Euanne’s Study Space</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" id="open-settings-btn" class="countdown-chip" title="Set exam date or backup">
+          <i data-lucide="calendar"></i>
+          <span id="countdown-chip-text">Set exam date</span>
+        </button>
+        <button type="button" id="open-settings-icon" class="icon-btn" aria-label="Settings and Backup" title="Settings & Backup">
+          <i data-lucide="settings"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Calm 3-Tab Navigation -->
+    <nav class="tabs" role="tablist" aria-label="Dashboard views">
+      <button type="button" class="tab-btn active" data-view="today" role="tab" aria-selected="true">
+        <i data-lucide="sparkles"></i> Today
+      </button>
+      <button type="button" class="tab-btn" data-view="schedule" role="tab" aria-selected="false">
+        <i data-lucide="calendar-days"></i> Schedule
+      </button>
+      <button type="button" class="tab-btn" data-view="courses" role="tab" aria-selected="false">
+        <i data-lucide="list-checks"></i> Courses
+      </button>
+    </nav>
+
+    <!-- ==================== VIEW 1: TODAY ==================== -->
+    <section id="view-today" class="view-panel active">
+      <div class="greeting">
+        <h1>Hi, Euanne! ♡</h1>
+        <p id="today-greeting-sub">Here’s the one thing to focus on today—one step at a time.</p>
+      </div>
+
+      <!-- Today's Focus Card -->
+      <div class="card today-card">
+        <div class="today-meta">
+          <span class="badge" id="today-day-badge">Today</span>
+          <span class="badge badge-type" id="today-type-badge">Non-F2F Day</span>
+        </div>
+        <h2 class="today-title" id="today-title">MATH + GEAS</h2>
+        <div id="today-reminder-list" class="reminder-list"></div>
+        <div class="today-footer">
+          <a id="today-lms-btn" class="btn" href="https://lms.smartedgereview.com/exams" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="external-link"></i> Open SmartEdge LMS
+          </a>
+          <button type="button" class="btn btn-text" id="goto-schedule-btn">
+            View full week →
+          </button>
+        </div>
+      </div>
+
+      <!-- This Week at a Glance -->
+      <div class="section-row-head">
+        <h2>This Week</h2>
+        <button type="button" class="btn btn-text" id="edit-week-btn">Edit schedule</button>
+      </div>
+      <div id="week-glance-grid" class="week-glance-grid"></div>
+
+      <!-- Quick Links (Clean Click-to-Open Cards) -->
+      <div class="section-row-head">
+        <h2>Quick Links</h2>
+        <button type="button" id="open-links-modal-btn" class="btn btn-text">Edit links</button>
+      </div>
+      <div id="quick-links-grid" class="quick-links-grid"></div>
+
+      <!-- Compact Progress Strip -->
+      <div class="card progress-strip" id="goto-courses-strip" role="button" tabindex="0">
+        <div class="progress-strip-info">
+          <div class="progress-strip-top">
+            <span>Course Progress</span>
+            <span id="strip-progress-text">0 / 43 courses</span>
+          </div>
+          <div class="track">
+            <div class="fill" id="strip-progress-fill"></div>
+          </div>
+        </div>
+        <i data-lucide="chevron-right" style="width:18px;height:18px;color:var(--muted);flex:none;"></i>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SCHEDULE ==================== -->
+    <section id="view-schedule" class="view-panel">
+      <div class="schedule-header">
+        <h2>Weekly Study Schedule</h2>
+        <button type="button" id="auto-schedule-btn" class="btn btn-soft">
+          <i data-lucide="wand-2"></i> Auto-Schedule
+        </button>
+      </div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--rose);"></span>Non-F2F: Mon / Wed / Fri</span>
+        <span><span class="dot" style="background:#8b53c7;"></span>F2F: Tue / Thu / Sat</span>
+        <span><span class="dot" style="background:#3e9469;"></span>Rest: Sun</span>
+      </div>
+
+      <div id="week-list" class="week-list"></div>
+
+      <div class="card editor-card">
+        <h3 id="editor-title">Edit Monday</h3>
+        <div class="editor-grid">
+          <div>
+            <label for="sched-day-type">Day Type</label>
+            <select id="sched-day-type">
+              <option value="Non-F2F">Non-F2F Study Day</option>
+              <option value="F2F">F2F / Review Center</option>
+              <option value="Rest">Rest / Light Catch-up</option>
+            </select>
+          </div>
+          <div>
+            <label for="sched-task-type">What to do</label>
+            <select id="sched-task-type">
+              <option value="notes_and_exam">Notes + Practice Exam</option>
+              <option value="notes">Do Notes &amp; Review</option>
+              <option value="exam">Do Practice Exam</option>
+              <option value="light">Light Review / Rest</option>
+            </select>
+          </div>
+          <div>
+            <label for="sched-primary">Main Subject</label>
+            <select id="sched-primary">
+              <option value="MATH">MATH</option>
+              <option value="GEAS">GEAS</option>
+              <option value="ELECS">ELECS</option>
+              <option value="ESAT">ESAT</option>
+              <option value="ECT">ECT</option>
+              <option value="ALL">All 5 Subjects</option>
+              <option value="REST">Rest / Catch-up</option>
+            </select>
+          </div>
+          <div>
+            <label for="sched-secondary">2nd Subject (Optional)</label>
+            <select id="sched-secondary">
+              <option value="NONE">None</option>
+              <option value="MATH">MATH</option>
+              <option value="GEAS">GEAS</option>
+              <option value="ELECS">ELECS</option>
+              <option value="ESAT">ESAT</option>
+              <option value="ECT">ECT</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: COURSES ==================== -->
+    <section id="view-courses" class="view-panel">
+      <div class="schedule-header">
+        <h2>Subjects &amp; Courses</h2>
+        <span id="courses-total-badge" class="badge badge-type">0 / 43 done</span>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:-6px 0 16px;">Tap a subject to open its checklist and notes. Unchecked topics automatically show up in your <strong>Today</strong> view.</p>
+      <div id="accordion-list" class="accordion-list"></div>
+    </section>
+
+    <footer>One step at a time, Euanne. You’ve got this! ♡</footer>
+  </div>
+
+  <!-- ==================== LINKS MODAL ==================== -->
+  <div id="links-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="links-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="links-modal-title">Edit Quick Links</h3>
+        <button type="button" class="icon-btn" data-close-modal="links-modal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <form id="links-modal-form" class="modal-stack">
+        <div>
+          <label for="m-link_lms">LMS Link</label>
+          <input id="m-link_lms" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_schedules">Schedules Link</label>
+          <input id="m-link_schedules" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_books">Books for Studying Link</label>
+          <input id="m-link_books" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_complete_books">More Complete Books Link</label>
+          <input id="m-link_complete_books" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_materials">Main Reviewers Drive Link</label>
+          <input id="m-link_materials" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_more_reviewers">More Reviewers Link</label>
+          <input id="m-link_more_reviewers" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_correl_1">Correl 1 Reviewers Link</label>
+          <input id="m-link_correl_1" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="m-link_correl_2">Correl 2 Reviewers Link</label>
+          <input id="m-link_correl_2" type="url" placeholder="https://..." />
+        </div>
+        <button type="submit" class="btn" style="margin-top:4px;">Save Links</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & BACKUP MODAL ==================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="settings-modal-title">Settings &amp; Backup</h3>
+        <button type="button" class="icon-btn" data-close-modal="settings-modal" aria-label="Close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-stack">
+        <div>
+          <label for="modal-exam-date">Target Board Exam Date</label>
+          <input id="modal-exam-date" type="date" />
+        </div>
+        <hr class="modal-divider" />
+        <p style="font-size:12px;color:var(--muted);margin:0;">Progress saves automatically in this browser. Export a backup to move it between your laptop and phone.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="export-btn" class="btn btn-soft" style="flex:1;">
+            <i data-lucide="download"></i> Export Backup
+          </button>
+          <label class="btn btn-soft" style="flex:1;cursor:pointer;">
+            <i data-lucide="upload"></i> Import Backup
+            <input id="import-input" type="file" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Saved</div>
+
+  <script>
+    (function () {
+      // Uses same v3 key so existing progress carries over seamlessly!
+      const STORAGE_KEY = "euanne_board_exam_dashboard_v3";
+
+      const LINKS = [
+        { key: "link_lms", title: "LMS", sub: "SmartEdge Practice Exams", icon: "layout-dashboard", defaultUrl: "https://lms.smartedgereview.com/exams" },
+        { key: "link_schedules", title: "Schedules", sub: "Add schedule link", icon: "calendar-days", defaultUrl: "" },
+        { key: "link_books", title: "Books", sub: "Google Drive Study Folder", icon: "book-open", defaultUrl: "https://drive.google.com/drive/folders/1bYMot--eKFd7i88uyg3UCwfUHxoejhgJ" },
+        { key: "link_complete_books", title: "More Complete Books", sub: "Full Google Drive Library", icon: "library", defaultUrl: "https://drive.google.com/drive/folders/1ZHFWTjSkYGp0iIFx7IJtgkBfYAo28hfN?usp=sharing" },
+        { key: "link_materials", title: "Main Reviewers Drive", sub: "Primary Reviewers Folder", icon: "folder-open", defaultUrl: "https://drive.google.com/drive/folders/1Qi0xoXaraEGg6V2EcfebspEbgqdQ61EJ?usp=sharing" },
+        { key: "link_more_reviewers", title: "More Reviewers", sub: "Extra Reviewers Folder", icon: "files", defaultUrl: "https://drive.google.com/drive/folders/1LAIJ525IQatRlZFBPpfaBvGfdQilLX3F?usp=sharing" },
+        { key: "link_correl_1", title: "Correl 1", sub: "Correl 1 Reviewers Folder", icon: "file-text", defaultUrl: "https://drive.google.com/drive/folders/1yMkv08OXODOvRS0fM_M2inXqDi1epw9z?usp=sharing" },
+        { key: "link_correl_2", title: "Correl 2", sub: "Correl 2 Reviewers Folder", icon: "file-text", defaultUrl: "https://drive.google.com/drive/folders/13ouz7Pv8otjpW6nOmZZoQXLK6xO8hyWM?usp=drive_link" }
+      ];
+
+      const SUBJECTS = [
+        {
+          code: "MATH",
+          subtitle: "Mathematics",
+          courses: [
+            "Differential Calculus",
+            "Integral Calculus",
+            "Differential Equations",
+            "Advanced ECE Mathematics",
+            "Feedback and Control Systems",
+            "Engineering Data Analysis",
+            "Electromagnetics",
+            "Signals Spectra and Signal Processing"
+          ]
+        },
+        {
+          code: "GEAS",
+          subtitle: "General Engineering & Applied Sciences",
+          courses: [
+            "Chemistry for Engineers",
+            "Physics for Engineers",
+            "Engineering Economics",
+            "Engineering Management",
+            "Technopreneurship 101",
+            "Physics 2",
+            "Materials Science and Engineering",
+            "Computer Programming",
+            "Environment Science and Engineering",
+            "ECE Laws, Contracts, Ethics, Standards & Safety",
+            "CAD"
+          ]
+        },
+        {
+          code: "ELECS",
+          subtitle: "Electronics Engineering",
+          courses: [
+            "DC Circuits",
+            "AC Circuits",
+            "Electromagnetics",
+            "Electronic Devices and Circuits",
+            "Electronic Circuit Analysis and Design",
+            "Electronic Systems and Design",
+            "Logic Circuits and Switching Theory",
+            "Microprocessor & Microcontroller",
+            "Feedback and Control Systems"
+          ]
+        },
+        {
+          code: "ESAT",
+          subtitle: "Communications",
+          courses: [
+            "Principle of Communications",
+            "Digital Communications",
+            "Data Communication",
+            "Electronic System and Design",
+            "Transmission and Antenna System",
+            "Signal, Spectra, Signal Processing"
+          ]
+        },
+        {
+          code: "ECT",
+          subtitle: "Electronics Technician",
+          courses: [
+            "Basic Mathematics",
+            "Ohm's Law",
+            "Electronic/Electrical Machine or Equipment",
+            "Test Equipment",
+            "Electronic/Electrical Component",
+            "Maintenance and Repair",
+            "Philippine Electronics Code",
+            "Philippine Electrical Code",
+            "Republic Act No. 9292 – Electronics Engineering Law of 2004"
+          ]
+        }
+      ];
+
+      const TOTAL_COURSES = SUBJECTS.reduce((sum, s) => sum + s.courses.length, 0);
+
+      const DAYS = [
+        { key: "mon", full: "Monday", jsDay: 1 },
+        { key: "tue", full: "Tuesday", jsDay: 2 },
+        { key: "wed", full: "Wednesday", jsDay: 3 },
+        { key: "thu", full: "Thursday", jsDay: 4 },
+        { key: "fri", full: "Friday", jsDay: 5 },
+        { key: "sat", full: "Saturday", jsDay: 6 },
+        { key: "sun", full: "Sunday", jsDay: 0 }
+      ];
+
+      const TASK_LABELS = {
+        notes_and_exam: "Notes + Practice Exam",
+        notes: "Notes & Review",
+        exam: "Practice Exam",
+        light: "Light Review / Rest"
+      };
+
+      function getTodayKey() {
+        const js = new Date().getDay();
+        const found = DAYS.find((d) => d.jsDay === js);
+        return found ? found.key : "mon";
+      }
+
+      function getTodayIso() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function defaultSchedule() {
+        return {
+          mon: { dayType: "Non-F2F", primary: "MATH", secondary: "GEAS", taskType: "notes_and_exam" },
+          tue: { dayType: "F2F", primary: "ELECS", secondary: "NONE", taskType: "notes" },
+          wed: { dayType: "Non-F2F", primary: "ELECS", secondary: "ESAT", taskType: "notes_and_exam" },
+          thu: { dayType: "F2F", primary: "ESAT", secondary: "NONE", taskType: "notes" },
+          fri: { dayType: "Non-F2F", primary: "GEAS", secondary: "ECT", taskType: "notes_and_exam" },
+          sat: { dayType: "F2F", primary: "ALL", secondary: "NONE", taskType: "exam" },
+          sun: { dayType: "Rest", primary: "ECT", secondary: "NONE", taskType: "light" }
+        };
+      }
+
+      function defaultState() {
+        const links = {};
+        LINKS.forEach((l) => { links[l.key] = l.defaultUrl || ""; });
+        const subjects = {};
+        SUBJECTS.forEach((s) => {
+          subjects[s.code] = { focus: "", practice_exam: "", notes: "", completed: false, doneCourses: [] };
+        });
+        return {
+          examDate: "",
+          links,
+          subjects,
+          schedule: defaultSchedule(),
+          dailyChecksDate: getTodayIso(),
+          dailyChecks: {}
+        };
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("euanne_board_exam_dashboard_v2") || localStorage.getItem("euanne_board_exam_dashboard_v1");
+          if (!raw) return base;
+          const p = JSON.parse(raw);
+          if (p && typeof p === "object") {
+            base.examDate = typeof p.examDate === "string" ? p.examDate : "";
+            if (p.links && typeof p.links === "object") {
+              LINKS.forEach((l) => {
+                if (typeof p.links[l.key] === "string" && p.links[l.key].trim() !== "") base.links[l.key] = p.links[l.key];
+              });
+            }
+            if (p.subjects && typeof p.subjects === "object") {
+              SUBJECTS.forEach((s) => {
+                const sv = p.subjects[s.code];
+                if (sv && typeof sv === "object") {
+                  base.subjects[s.code] = {
+                    focus: String(sv.focus || ""),
+                    practice_exam: String(sv.practice_exam || ""),
+                    notes: String(sv.notes || ""),
+                    completed: Boolean(sv.completed),
+                    doneCourses: Array.isArray(sv.doneCourses) ? sv.doneCourses.filter((c) => s.courses.includes(c)) : []
+                  };
+                }
+              });
+            }
+            if (p.schedule && typeof p.schedule === "object") {
+              DAYS.forEach((d) => {
+                const sd = p.schedule[d.key];
+                if (sd && typeof sd === "object") {
+                  base.schedule[d.key] = {
+                    dayType: String(sd.dayType || base.schedule[d.key].dayType),
+                    primary: String(sd.primary || base.schedule[d.key].primary),
+                    secondary: String(sd.secondary || base.schedule[d.key].secondary),
+                    taskType: String(sd.taskType || base.schedule[d.key].taskType)
+                  };
+                }
+              });
+            }
+            if (p.dailyChecksDate === getTodayIso() && p.dailyChecks && typeof p.dailyChecks === "object") {
+              base.dailyChecksDate = getTodayIso();
+              base.dailyChecks = p.dailyChecks;
+            }
+          }
+        } catch (e) {}
+        return base;
+      }
+
+      let state = loadState();
+      let activeView = "today";
+      let selectedDayKey = getTodayKey();
+      let openSubjectCode = null; // All collapsed by default for calm UX!
+      let toastTimer = null;
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      }
+
+      function nextCourse(code) {
+        const sub = SUBJECTS.find((s) => s.code === code);
+        if (!sub) return null;
+        const done = new Set(state.subjects[code].doneCourses || []);
+        return sub.courses.find((c) => !done.has(c)) || null;
+      }
+
+      function switchView(view) {
+        activeView = view;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const isTarget = b.dataset.view === view;
+          b.classList.toggle("active", isTarget);
+          b.setAttribute("aria-selected", String(isTarget));
+        });
+        document.querySelectorAll(".view-panel").forEach((p) => {
+          p.classList.toggle("active", p.id === `view-${view}`);
+        });
+        render();
+      }
+
+      function renderCountdown() {
+        const chip = document.getElementById("countdown-chip-text");
+        const input = document.getElementById("modal-exam-date");
+        input.value = state.examDate || "";
+        if (!state.examDate) { chip.textContent = "Set exam date"; return; }
+        const parts = state.examDate.split("-");
+        if (parts.length !== 3) { chip.textContent = "Set exam date"; return; }
+        const today = new Date(); today.setHours(0, 0, 0, 0);
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const diff = Math.ceil((target - today) / 86400000);
+        if (diff > 1) chip.textContent = `${diff} days left`;
+        else if (diff === 1) chip.textContent = "1 day left!";
+        else if (diff === 0) chip.textContent = "Exam Day!";
+        else chip.textContent = `${Math.abs(diff)}d ago`;
+      }
+
+      function buildDayReminders(dayKey) {
+        const plan = state.schedule[dayKey] || defaultSchedule().mon;
+        const out = [];
+        if (plan.primary === "REST") {
+          return [{ id: `${dayKey}_rest`, subject: "REST", mode: "Recharge", text: "Take a break or skim light flashcards for 15–20 mins." }];
+        }
+        if (plan.primary === "ALL") {
+          out.push({
+            id: `${dayKey}_all_exam`,
+            subject: "ALL 5",
+            mode: plan.dayType === "F2F" ? "F2F Mock" : "Practice Exam",
+            text: "Mock exam / review covering MATH, GEAS, ELECS, ESAT & ECT."
+          });
+          out.push({
+            id: `${dayKey}_all_notes`,
+            subject: "ALL 5",
+            mode: "Notes",
+            text: "Review missed questions and update weak-topic notes."
+          });
+          return out;
+        }
+        const subs = [plan.primary];
+        if (plan.secondary && plan.secondary !== "NONE" && plan.secondary !== plan.primary) subs.push(plan.secondary);
+
+        subs.forEach((code) => {
+          const rec = state.subjects[code];
+          const topic = rec.focus || nextCourse(code) || "All courses done — mixed review";
+          if (plan.taskType === "notes" || plan.taskType === "notes_and_exam") {
+            out.push({
+              id: `${dayKey}_${code}_notes`,
+              subject: code,
+              mode: plan.dayType === "F2F" ? "F2F Notes" : "Do Notes",
+              text: rec.notes ? `${topic} — ${rec.notes}` : topic
+            });
+          }
+          if (plan.taskType === "exam" || plan.taskType === "notes_and_exam") {
+            out.push({
+              id: `${dayKey}_${code}_exam`,
+              subject: code,
+              mode: "Practice Exam",
+              text: rec.practice_exam ? `${rec.practice_exam} (${topic})` : `Practice exam on ${topic}`
+            });
+          }
+          if (plan.taskType === "light") {
+            out.push({
+              id: `${dayKey}_${code}_light`,
+              subject: code,
+              mode: "Light Review",
+              text: `Lightly skim notes for ${topic}`
+            });
+          }
+        });
+        return out;
+      }
+
+      function renderToday() {
+        const todayKey = getTodayKey();
+        const dayObj = DAYS.find((d) => d.key === todayKey) || DAYS[0];
+        const plan = state.schedule[todayKey];
+
+        document.getElementById("today-day-badge").textContent = `Today • ${dayObj.full}`;
+        const typeEl = document.getElementById("today-type-badge");
+        typeEl.textContent = plan.dayType === "Non-F2F" ? "Non-F2F Study Day" : plan.dayType === "F2F" ? "F2F Day" : "Rest Day";
+        typeEl.className = `badge badge-type ${plan.dayType === "F2F" ? "is-f2f" : plan.dayType === "Rest" ? "is-rest" : ""}`;
+
+        const subTitle =
+          plan.primary === "REST"
+            ? "Rest & Recharge"
+            : plan.primary === "ALL"
+              ? "All 5 Subjects"
+              : plan.secondary && plan.secondary !== "NONE" && plan.secondary !== plan.primary
+                ? `${plan.primary} + ${plan.secondary}`
+                : plan.primary;
+        document.getElementById("today-title").textContent = subTitle;
+
+        const reminders = buildDayReminders(todayKey);
+        document.getElementById("today-reminder-list").innerHTML = reminders.map((r) => {
+          const checked = Boolean(state.dailyChecks[r.id]);
+          return `
+            <label class="reminder-row ${checked ? "is-done" : ""}">
+              <input type="checkbox" data-rem-check="${esc(r.id)}" ${checked ? "checked" : ""} />
+              <div class="reminder-body">
+                <div class="reminder-tags">
+                  <span class="tag">${esc(r.subject)}</span>
+                  <span class="tag tag-mode">${esc(r.mode)}</span>
+                </div>
+                <p class="reminder-text">${esc(r.text)}</p>
+              </div>
+            </label>
+          `;
+        }).join("");
+
+        // Sync LMS button
+        const lmsBtn = document.getElementById("today-lms-btn");
+        const lmsUrl = state.links.link_lms || "https://lms.smartedgereview.com/exams";
+        lmsBtn.href = lmsUrl;
+        lmsBtn.style.display = /^https?:\/\/\S+$/i.test(lmsUrl) ? "" : "none";
+
+        // This Week at a Glance strip
+        document.getElementById("week-glance-grid").innerHTML = DAYS.map((d) => {
+          const p = state.schedule[d.key];
+          const isToday = d.key === todayKey;
+          const typeCls = p.dayType === "F2F" ? "is-f2f" : p.dayType === "Rest" ? "is-rest" : "";
+          const subs =
+            p.primary === "REST"
+              ? "Rest"
+              : p.primary === "ALL"
+                ? "All 5"
+                : p.secondary && p.secondary !== "NONE" && p.secondary !== p.primary
+                  ? `${p.primary} / ${p.secondary}`
+                  : p.primary;
+          const taskShort =
+            p.taskType === "notes_and_exam"
+              ? "Notes + Exam"
+              : p.taskType === "notes"
+                ? "Notes"
+                : p.taskType === "exam"
+                  ? "Exam"
+                  : "Light";
+          return `
+            <button type="button" class="wg-tile ${typeCls} ${isToday ? "is-today" : ""}" data-glance-day="${d.key}">
+              <span class="wg-day">${d.full.slice(0, 3)}${isToday ? " •" : ""}</span>
+              <span class="wg-mode">${esc(p.dayType)}</span>
+              <span class="wg-subs">${esc(subs)}</span>
+              <span class="wg-task">${esc(taskShort)}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Quick Links grid
+        document.getElementById("quick-links-grid").innerHTML = LINKS.map((l) => {
+          const url = state.links[l.key] || "";
+          const valid = /^https?:\/\/\S+$/i.test(url);
+          if (valid) {
+            return `
+              <a class="qlink-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+                <span class="qlink-icon"><i data-lucide="${l.icon}"></i></span>
+                <span class="qlink-text">
+                  <span class="qlink-title" style="display:block;">${esc(l.title)}</span>
+                  <span class="qlink-sub" style="display:block;">${esc(l.sub)}</span>
+                </span>
+                <i data-lucide="arrow-up-right" style="width:15px;height:15px;color:var(--rose);flex:none;"></i>
+              </a>
+            `;
+          }
+          return `
+            <button type="button" class="qlink-card is-empty" data-edit-links="true">
+              <span class="qlink-icon"><i data-lucide="${l.icon}"></i></span>
+              <span class="qlink-text" style="text-align:left;">
+                <span class="qlink-title" style="display:block;">${esc(l.title)}</span>
+                <span class="qlink-sub" style="display:block;">Tap to add link</span>
+              </span>
+              <i data-lucide="plus" style="width:15px;height:15px;color:var(--muted);flex:none;"></i>
+            </button>
+          `;
+        }).join("");
+
+        // Compact overall progress strip
+        let doneTotal = 0;
+        SUBJECTS.forEach((s) => {
+          const set = new Set(state.subjects[s.code].doneCourses || []);
+          doneTotal += s.courses.filter((c) => set.has(c)).length;
+        });
+        const pct = Math.round((doneTotal / TOTAL_COURSES) * 100);
+        document.getElementById("strip-progress-text").textContent = `${doneTotal} / ${TOTAL_COURSES} courses (${pct}%)`;
+        document.getElementById("strip-progress-fill").style.width = `${pct}%`;
+      }
+
+      function renderSchedule() {
+        const todayKey = getTodayKey();
+        document.getElementById("week-list").innerHTML = DAYS.map((d) => {
+          const p = state.schedule[d.key];
+          const isSel = d.key === selectedDayKey;
+          const isToday = d.key === todayKey;
+          const subs =
+            p.primary === "REST"
+              ? "Rest & Recharge"
+              : p.primary === "ALL"
+                ? "All 5 Subjects"
+                : p.secondary && p.secondary !== "NONE" && p.secondary !== p.primary
+                  ? `${p.primary} + ${p.secondary}`
+                  : p.primary;
+          const typeCls = p.dayType === "F2F" ? "is-f2f" : p.dayType === "Rest" ? "is-rest" : "";
+          return `
+            <button type="button" class="week-row ${isSel ? "is-selected" : ""}" data-pick-day="${d.key}">
+              <div class="week-row-left">
+                <div class="week-day-name">${d.full}${isToday ? '<span class="today-pill-sm">Today</span>' : ""}</div>
+                <div>
+                  <div class="week-subs">${esc(subs)}</div>
+                  <div class="week-sub-task">${esc(TASK_LABELS[p.taskType] || "Study")}</div>
+                </div>
+              </div>
+              <span class="type-pill ${typeCls}">${esc(p.dayType)}</span>
+            </button>
+          `;
+        }).join("");
+
+        const selObj = DAYS.find((d) => d.key === selectedDayKey) || DAYS[0];
+        const sp = state.schedule[selectedDayKey];
+        document.getElementById("editor-title").textContent = `Edit ${selObj.full}`;
+        document.getElementById("sched-day-type").value = sp.dayType;
+        document.getElementById("sched-primary").value = sp.primary;
+        document.getElementById("sched-secondary").value = sp.secondary;
+        document.getElementById("sched-task-type").value = sp.taskType;
+      }
+
+      function renderCourses() {
+        let totalDone = 0;
+        const html = SUBJECTS.map((s) => {
+          const rec = state.subjects[s.code];
+          const doneSet = new Set(rec.doneCourses || []);
+          const doneNum = s.courses.filter((c) => doneSet.has(c)).length;
+          totalDone += doneNum;
+          const pct = Math.round((doneNum / s.courses.length) * 100);
+          const isOpen = openSubjectCode === s.code;
+
+          return `
+            <div class="acc-card ${isOpen ? "is-open" : ""}" data-acc="${s.code}">
+              <button type="button" class="acc-header" data-toggle-acc="${s.code}">
+                <div class="acc-title-wrap">
+                  <div class="acc-title-row">
+                    <span class="acc-code">${s.code}</span>
+                    <span class="acc-sub">${esc(s.subtitle)}</span>
+                  </div>
+                  <div class="track" style="height:6px;max-width:260px;">
+                    <div class="fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="acc-right">
+                  <span class="acc-count">${doneNum} / ${s.courses.length}</span>
+                  <i data-lucide="chevron-down" class="acc-chevron"></i>
+                </div>
+              </button>
+              <div class="acc-body">
+                <div class="course-list">
+                  ${s.courses.map((course, idx) => {
+                    const checked = doneSet.has(course);
+                    return `
+                      <label class="course-row ${checked ? "is-done" : ""}">
+                        <input type="checkbox" data-course-check="${s.code}|${idx}" ${checked ? "checked" : ""} />
+                        <span>${esc(course)}</span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+                <form class="notes-grid" data-note-form="${s.code}">
+                  <div>
+                    <label for="f-${s.code}">Custom focus topic (optional)</label>
+                    <input id="f-${s.code}" name="focus" type="text" value="${esc(rec.focus)}" placeholder="Auto-picks next unchecked course if blank" />
+                  </div>
+                  <div>
+                    <label for="e-${s.code}">Practice exam to do</label>
+                    <input id="e-${s.code}" name="practice_exam" type="text" value="${esc(rec.practice_exam)}" placeholder="e.g., 50-item SmartEdge drill" />
+                  </div>
+                  <div>
+                    <label for="n-${s.code}">Notes reminder</label>
+                    <textarea id="n-${s.code}" name="notes" placeholder="Formulas or chapters to summarize...">${esc(rec.notes)}</textarea>
+                  </div>
+                  <div>
+                    <button type="submit" class="btn btn-soft">Save ${s.code} notes</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("accordion-list").innerHTML = html;
+        document.getElementById("courses-total-badge").textContent = `${totalDone} / ${TOTAL_COURSES} done`;
+      }
+
+      function render() {
+        renderCountdown();
+        if (activeView === "today") renderToday();
+        if (activeView === "schedule") renderSchedule();
+        if (activeView === "courses") renderCourses();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ===== Event Listeners =====
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => switchView(b.dataset.view));
+      });
+      document.getElementById("goto-schedule-btn").addEventListener("click", () => switchView("schedule"));
+      document.getElementById("edit-week-btn").addEventListener("click", () => switchView("schedule"));
+      document.getElementById("week-glance-grid").addEventListener("click", (e) => {
+        const tile = e.target.closest("[data-glance-day]");
+        if (!tile) return;
+        selectedDayKey = tile.dataset.glanceDay;
+        switchView("schedule");
+      });
+      document.getElementById("goto-courses-strip").addEventListener("click", () => switchView("courses"));
+
+      // Today's reminder checkboxes
+      document.getElementById("today-reminder-list").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-rem-check");
+        if (!id) return;
+        state.dailyChecksDate = getTodayIso();
+        state.dailyChecks[id] = e.target.checked;
+        save();
+        renderToday();
+        if (window.lucide) lucide.createIcons();
+        toast(e.target.checked ? "Done! Nice job ♡" : "Unchecked");
+      });
+
+      // Quick links edit button inside empty card
+      document.getElementById("quick-links-grid").addEventListener("click", (e) => {
+        if (e.target.closest("[data-edit-links]")) openLinksModal();
+      });
+
+      // Schedule day selection & editing
+      document.getElementById("week-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pick-day]");
+        if (!btn) return;
+        selectedDayKey = btn.dataset.pickDay;
+        renderSchedule();
+      });
+
+      ["sched-day-type", "sched-primary", "sched-secondary", "sched-task-type"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", () => {
+          state.schedule[selectedDayKey] = {
+            dayType: document.getElementById("sched-day-type").value,
+            primary: document.getElementById("sched-primary").value,
+            secondary: document.getElementById("sched-secondary").value,
+            taskType: document.getElementById("sched-task-type").value
+          };
+          save();
+          renderSchedule();
+          toast("Schedule saved");
+        });
+      });
+
+      document.getElementById("auto-schedule-btn").addEventListener("click", () => {
+        const ranked = [...SUBJECTS]
+          .map((s) => ({ code: s.code, remaining: s.courses.length - (state.subjects[s.code].doneCourses || []).length }))
+          .sort((a, b) => b.remaining - a.remaining)
+          .map((x) => x.code);
+        const pick = (i) => ranked[i % ranked.length];
+        state.schedule = {
+          mon: { dayType: "Non-F2F", primary: pick(0), secondary: pick(1), taskType: "notes_and_exam" },
+          tue: { dayType: "F2F", primary: pick(2), secondary: "NONE", taskType: "notes" },
+          wed: { dayType: "Non-F2F", primary: pick(2), secondary: pick(3), taskType: "notes_and_exam" },
+          thu: { dayType: "F2F", primary: pick(3), secondary: "NONE", taskType: "notes" },
+          fri: { dayType: "Non-F2F", primary: pick(4), secondary: pick(0), taskType: "notes_and_exam" },
+          sat: { dayType: "F2F", primary: "ALL", secondary: "NONE", taskType: "exam" },
+          sun: { dayType: "Rest", primary: pick(4), secondary: "NONE", taskType: "light" }
+        };
+        save();
+        renderSchedule();
+        toast("Schedule balanced ✨");
+      });
+
+      // Courses Accordion & Checkboxes & Notes
+      document.getElementById("accordion-list").addEventListener("click", (e) => {
+        const hdr = e.target.closest("[data-toggle-acc]");
+        if (!hdr) return;
+        const code = hdr.dataset.toggleAcc;
+        openSubjectCode = openSubjectCode === code ? null : code;
+        renderCourses();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      document.getElementById("accordion-list").addEventListener("change", (e) => {
+        const attr = e.target.getAttribute("data-course-check");
+        if (!attr) return;
+        const [code, idx] = attr.split("|");
+        const sub = SUBJECTS.find((s) => s.code === code);
+        if (!sub) return;
+        const name = sub.courses[Number(idx)];
+        const set = new Set(state.subjects[code].doneCourses || []);
+        if (e.target.checked) set.add(name);
+        else set.delete(name);
+        state.subjects[code].doneCourses = [...set];
+        state.subjects[code].completed = set.size === sub.courses.length;
+        save();
+        renderCourses();
+        if (window.lucide) lucide.createIcons();
+        toast(e.target.checked ? `Completed: ${name}` : `Unchecked: ${name}`);
+      });
+
+      document.getElementById("accordion-list").addEventListener("submit", (e) => {
+        const form = e.target.closest("[data-note-form]");
+        if (!form) return;
+        e.preventDefault();
+        const code = form.dataset.noteForm;
+        state.subjects[code].focus = form.elements.focus.value.trim();
+        state.subjects[code].practice_exam = form.elements.practice_exam.value.trim();
+        state.subjects[code].notes = form.elements.notes.value.trim();
+        save();
+        toast(`${code} notes saved ♡`);
+      });
+
+      // Modals
+      function openLinksModal() {
+        LINKS.forEach((l) => {
+          document.getElementById(`m-${l.key}`).value = state.links[l.key] || "";
+        });
+        document.getElementById("links-modal").classList.add("open");
+      }
+      document.getElementById("open-links-modal-btn").addEventListener("click", openLinksModal);
+      document.getElementById("open-settings-btn").addEventListener("click", () => {
+        document.getElementById("settings-modal").classList.add("open");
+      });
+      document.getElementById("open-settings-icon").addEventListener("click", () => {
+        document.getElementById("settings-modal").classList.add("open");
+      });
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.closeModal).classList.remove("open");
+        });
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      document.getElementById("links-modal-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        LINKS.forEach((l) => {
+          state.links[l.key] = document.getElementById(`m-${l.key}`).value.trim();
+        });
+        save();
+        document.getElementById("links-modal").classList.remove("open");
+        render();
+        toast("Links updated ♡");
+      });
+
+      document.getElementById("modal-exam-date").addEventListener("change", (e) => {
+        state.examDate = e.target.value;
+        save();
+        renderCountdown();
+        toast("Exam date saved");
+      });
+
+      // Backup export / import
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "euanne-study-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        toast("Backup exported ♡");
+      });
+
+      document.getElementById("import-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const p = JSON.parse(reader.result);
+            if (p && p.subjects && p.links) {
+              const fresh = defaultState();
+              fresh.examDate = typeof p.examDate === "string" ? p.examDate : "";
+              LINKS.forEach((l) => {
+                if (typeof p.links[l.key] === "string" && p.links[l.key].trim() !== "") fresh.links[l.key] = p.links[l.key];
+              });
+              SUBJECTS.forEach((s) => {
+                const sv = p.subjects[s.code];
+                if (sv && typeof sv === "object") {
+                  fresh.subjects[s.code] = {
+                    focus: String(sv.focus || ""),
+                    practice_exam: String(sv.practice_exam || ""),
+                    notes: String(sv.notes || ""),
+                    completed: Boolean(sv.completed),
+                    doneCourses: Array.isArray(sv.doneCourses) ? sv.doneCourses.filter((c) => s.courses.includes(c)) : []
+                  };
+                }
+              });
+              if (p.schedule && typeof p.schedule === "object") {
+                DAYS.forEach((d) => {
+                  const sd = p.schedule[d.key];
+                  if (sd && typeof sd === "object") fresh.schedule[d.key] = sd;
+                });
+              }
+              state = fresh;
+              save();
+              document.getElementById("settings-modal").classList.remove("open");
+              render();
+              toast("Backup restored ✨");
+            } else {
+              toast("Invalid backup file");
+            }
+          } catch (err) {
+            toast("Could not read file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
