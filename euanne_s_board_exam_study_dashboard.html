@@ -1,0 +1,1988 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Euanne’s Board Exam Study Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #fff7fa;
+      --surface: #ffffff;
+      --blush: #ffe9f0;
+      --blush-soft: #fff2f6;
+      --rose: #c45680;
+      --rose-dark: #94395d;
+      --rose-light: #f8cbdc;
+      --ink: #44313b;
+      --muted: #7f6d76;
+      --border: #f2dbe4;
+      --shadow: 0 12px 32px rgba(148, 57, 93, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body, button, input, textarea, select {
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    button, input, textarea, select { font-size: inherit; }
+    button, a, input, textarea, select { outline-offset: 3px; }
+    :focus-visible { outline: 3px solid #b84a76; }
+
+    .shell {
+      max-width: 1180px;
+      margin: auto;
+      padding: 28px 24px 60px;
+    }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Nunito", sans-serif;
+      font-weight: 800;
+      color: var(--rose-dark);
+      font-size: 18px;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbd2e2, #f5b4ce);
+      color: var(--rose-dark);
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+    .brand-mark svg { width: 19px; height: 19px; }
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      background: #ffe5ee;
+      border: 1px solid #f5d2df;
+      padding: 7px 13px;
+      border-radius: 100px;
+    }
+
+    .hero {
+      background: linear-gradient(115deg, #ffe0ec 0%, #ffeff5 55%, #fffafc 100%);
+      border: 1px solid #f7d6e3;
+      border-radius: 28px;
+      padding: 34px 38px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      right: 48px;
+      top: -10px;
+      font-size: 155px;
+      color: rgba(219, 117, 157, 0.14);
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose);
+      margin: 0 0 8px;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: "Nunito", sans-serif; }
+    h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.14;
+      margin-bottom: 10px;
+      color: #64354b;
+    }
+    .hero-copy p:last-child {
+      margin: 0;
+      color: #795c6a;
+    }
+
+    .countdown-pill {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid #f4d3e0;
+      border-radius: 20px;
+      padding: 16px 20px;
+      min-width: 220px;
+      box-shadow: 0 8px 24px rgba(148, 57, 93, 0.06);
+    }
+    .countdown-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .countdown-value {
+      font-family: "Nunito", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      line-height: 1.15;
+    }
+    .countdown-date-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .countdown-date-row input[type="date"] {
+      min-height: 32px;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin: 4px 0 15px;
+      flex-wrap: wrap;
+    }
+    .section-heading h2 {
+      font-size: 22px;
+      line-height: 1.2;
+      margin: 0;
+      color: #573748;
+    }
+    .section-heading p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Today's Reminder & Weekly Schedule ===== */
+    .schedule-section { margin-bottom: 30px; }
+    .today-card {
+      background: linear-gradient(135deg, #fff1f6 0%, #ffffff 70%);
+      border: 1.5px solid #f0c2d5;
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .today-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ffffff;
+      background: var(--rose);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .today-badge svg { width: 13px; height: 13px; }
+    .day-type-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffe3ee;
+      color: var(--rose-dark);
+    }
+    .day-type-tag.is-f2f {
+      background: #f3e8ff;
+      color: #7038a8;
+    }
+    .day-type-tag.is-rest {
+      background: #eaf7f0;
+      color: #2f7d57;
+    }
+    .today-title {
+      font-size: 21px;
+      color: #5b3145;
+      margin: 0 0 6px;
+    }
+    .today-reminder-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .reminder-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #f2dbe4;
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .reminder-item.is-done {
+      background: #fff9fb;
+      border-color: #e6c6d3;
+      opacity: 0.85;
+    }
+    .reminder-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+    .reminder-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--rose);
+      margin-top: 2px;
+      flex: none;
+      cursor: pointer;
+    }
+    .reminder-subject-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose-dark);
+      background: #ffe5ee;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .reminder-mode-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7d4862;
+      background: #f9edf2;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .reminder-course-chip {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #6b4758;
+      background: #fff4f8;
+      border: 1px solid #f2d5e1;
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+    .reminder-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 5px 0 0;
+      word-break: break-word;
+    }
+    .reminder-item.is-done .reminder-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .today-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .week-planner-card { padding: 20px; }
+    .week-planner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .week-planner-top h3 {
+      font-size: 16px;
+      color: #533747;
+    }
+    .schedule-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .day-tile {
+      border: 1px solid #f0d7e1;
+      background: #fffafd;
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .day-tile:hover {
+      border-color: #d98aa8;
+      background: #fff0f5;
+    }
+    .day-tile.is-selected {
+      border: 2px solid var(--rose);
+      background: #fff0f5;
+      box-shadow: 0 4px 14px rgba(196, 86, 128, 0.14);
+    }
+    .day-tile.is-f2f { background: #fbf7ff; }
+    .day-tile.is-f2f.is-selected { background: #f4ebff; border-color: #9e65d6; }
+    .day-tile.is-rest { background: #f6fcf9; }
+    .day-tile.is-rest.is-selected { background: #eaf7f0; border-color: #4aa377; }
+    .day-name {
+      font-family: "Nunito", sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #6b525f;
+    }
+    .day-today-dot {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: var(--rose);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .day-mode-mini {
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--rose);
+    }
+    .day-tile.is-f2f .day-mode-mini { color: #7038a8; }
+    .day-tile.is-rest .day-mode-mini { color: #2f7d57; }
+    .day-subs {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .day-task-mini {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--rose-dark);
+      background: #ffe6ef;
+      padding: 2px 6px;
+      border-radius: 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .day-editor {
+      background: #fff8fb;
+      border: 1px solid #f2dbe4;
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .day-editor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .day-editor-head strong {
+      font-family: "Nunito", sans-serif;
+      font-size: 15px;
+      color: #573748;
+    }
+    .day-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+    }
+    .link-card { padding: 20px; }
+    .link-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 14px;
+    }
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff0f5;
+      color: var(--rose);
+    }
+    .icon-box svg { width: 19px; height: 19px; }
+    h3 {
+      font-size: 16px;
+      line-height: 1.25;
+      margin: 0;
+      color: #533747;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #755b69;
+      margin-bottom: 6px;
+    }
+    input[type="url"],
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid #ead7df;
+      border-radius: 10px;
+      background: #fffafd;
+      padding: 10px 12px;
+      color: var(--ink);
+      min-height: 41px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    select {
+      padding: 8px 10px;
+      min-height: 38px;
+      font-size: 13px;
+      background: #ffffff;
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: #d6769c;
+      box-shadow: 0 0 0 3px rgba(214, 118, 156, 0.16);
+      outline: none;
+    }
+    input::placeholder, textarea::placeholder { color: #aa959f; }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+    }
+    .button {
+      border: 0;
+      border-radius: 10px;
+      background: var(--rose);
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      min-height: 36px;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+    .button:hover { background: var(--rose-dark); }
+    .button:active { transform: scale(0.98); }
+    .button-soft {
+      background: #ffe8f0;
+      color: var(--rose-dark);
+    }
+    .button-soft:hover { background: #fbd4e3; }
+    .button svg, .text-link svg { width: 14px; height: 14px; }
+    .text-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rose-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #fff0f5;
+    }
+    .text-link:hover {
+      background: #ffe0ec;
+      text-decoration: underline;
+    }
+    .text-link[hidden] { display: none; }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill-btn {
+      border: 1px solid #f0d3df;
+      background: #ffffff;
+      color: #775d6a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .pill-btn:hover { background: #fff0f5; color: var(--rose-dark); }
+    .pill-btn.active {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    .subject-list {
+      display: grid;
+      gap: 14px;
+    }
+    .subject-card {
+      padding: 20px;
+      transition: border-color 0.2s;
+    }
+    .subject-card.is-complete {
+      border-color: #e9b7ca;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+    }
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .subject-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .subject-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #df8fab;
+      flex: none;
+    }
+    .subject-card.is-complete .subject-dot { background: var(--rose); }
+    .subject-subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .subject-status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff0f5;
+      color: var(--rose-dark);
+    }
+    .subject-card.is-complete .subject-status-tag {
+      background: #c45680;
+      color: #ffffff;
+    }
+
+    /* Course Checklist Grid inside Subject Card */
+    .course-box {
+      background: #fff9fb;
+      border: 1px solid #f3dce5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .course-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .course-box-head span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--rose-dark);
+    }
+    .course-mini-track {
+      height: 6px;
+      border-radius: 99px;
+      background: #f5dce6;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .course-mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #df85a8, #c45680);
+      border-radius: 99px;
+      transition: width 0.2s ease;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+    }
+    .course-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink);
+      margin: 0;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+    .course-item input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--rose);
+      margin: 1px 0 0;
+      flex: none;
+      cursor: pointer;
+    }
+    .course-item.is-done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .subject-fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .subject-fields .notes-field { grid-column: 1 / -1; }
+    .subject-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-label input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--rose);
+      margin: 0;
+    }
+
+    .side {
+      display: grid;
+      gap: 16px;
+      position: sticky;
+      top: 20px;
+    }
+    .panel { padding: 22px; }
+    .panel h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+      color: #573748;
+    }
+    .progress-count {
+      font-family: "Nunito", sans-serif;
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--rose-dark);
+    }
+    .progress-caption {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 6px 0 15px;
+    }
+    .track {
+      height: 10px;
+      border-radius: 99px;
+      background: #f9e6ee;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #df85a8, #b64c75);
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+    .progress-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .progress-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #725d68;
+      font-weight: 600;
+    }
+    .progress-list-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .progress-list-count {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .status-dot {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid #e5bdcc;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+    }
+    .status-dot.done {
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+    .status-dot svg { width: 11px; height: 11px; }
+
+    .note-panel { background: #fff0f5; }
+    .note-panel p {
+      font-size: 13px;
+      color: #735b67;
+      margin: 0 0 12px;
+    }
+    .note-icon {
+      color: var(--rose);
+      margin-bottom: 10px;
+    }
+    .note-icon svg { width: 20px; height: 20px; }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .file-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .file-btn input { display: none; }
+
+    .message {
+      min-height: 18px;
+      margin: 8px 0 0;
+      color: var(--rose-dark);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #64354b;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(100, 53, 75, 0.24);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      padding: 36px 0 0;
+      color: #a08894;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .week-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .day-editor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 880px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .side { position: static; grid-row: 1; grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .shell { padding: 18px 15px 40px; }
+      .hero { padding: 26px 22px; }
+      .hero::after { right: 4px; top: 24px; font-size: 105px; }
+      .countdown-pill { width: 100%; }
+      .week-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .day-editor-grid { grid-template-columns: 1fr; }
+      .links-grid, .side, .course-grid { grid-template-columns: 1fr; }
+      .subject-fields { grid-template-columns: 1fr; }
+      .subject-fields .notes-field { grid-column: auto; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .subject-footer { align-items: flex-start; flex-direction: column; }
+      .top-badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topline">
+      <div class="brand">
+        <span class="brand-mark"><i data-lucide="book-open"></i></span>
+        <span>Euanne’s Study Space</span>
+      </div>
+      <div class="top-right">
+        <span class="top-badge">F2F: Tue / Thu / Sat • Non-F2F: Mon / Wed / Fri</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="welcome-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A little space to stay on track</p>
+          <h1 id="welcome-title">Welcome, Euanne! ✨</h1>
+          <p>Your SmartEdge LMS courses for MATH, GEAS, ELECS, ESAT, and ECT are built right in—with automatic daily reminders tailored to your Non-F2F (Mon/Wed/Fri) and F2F (Tue/Thu/Sat) schedule.</p>
+        </div>
+        <div class="countdown-pill">
+          <div class="countdown-label">Board Exam Countdown</div>
+          <div id="countdown-value" class="countdown-value">Set exam date</div>
+          <div class="countdown-date-row">
+            <label for="exam-date-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Target Exam Date</label>
+            <input id="exam-date-input" type="date" aria-label="Target board exam date" />
+          </div>
+        </div>
+      </section>
+
+      <div class="main-grid">
+        <div>
+          <!-- Today's Study Reminder & Weekly Schedule -->
+          <section id="daily-schedule" class="schedule-section" aria-labelledby="schedule-title">
+            <div class="section-heading">
+              <h2 id="schedule-title">Today’s Reminder &amp; Study Schedule</h2>
+              <p>Auto-picks your next uncompleted course topics for notes &amp; practice exams</p>
+            </div>
+
+            <!-- Today's Spotlight Reminder -->
+            <div class="today-card" id="today-reminder-card">
+              <div class="today-top">
+                <span class="today-badge"><i data-lucide="bell-ring"></i> <span id="today-day-label">Today’s Plan</span></span>
+                <span id="today-type-tag" class="day-type-tag">Non-F2F Study Day</span>
+              </div>
+              <h3 id="today-headline" class="today-title">Loading today’s study plan…</h3>
+              <p id="today-subtext" style="font-size:13px;color:var(--muted);margin:0;">Check off each reminder as you finish your notes and practice exams.</p>
+              <div id="today-reminder-list" class="today-reminder-list"></div>
+              <div class="today-actions">
+                <a class="text-link" id="open-lms-shortcut" href="https://lms.smartedgereview.com/exams" target="_blank" rel="noopener noreferrer">
+                  <i data-lucide="external-link"></i> Open SmartEdge LMS Practice Exams
+                </a>
+              </div>
+            </div>
+
+            <!-- Weekly Schedule Builder -->
+            <div class="card week-planner-card">
+              <div class="week-planner-top">
+                <div>
+                  <h3>Weekly Rotation (Mon/Wed/Fri Non-F2F • Tue/Thu/Sat F2F)</h3>
+                  <p style="font-size:12px;color:var(--muted);margin:2px 0 0;">Click any day to preview or customize its subjects and notes/practice exam reminders.</p>
+                </div>
+                <button type="button" id="auto-schedule-btn" class="button button-soft">
+                  <i data-lucide="wand-2"></i> Auto-Schedule Next Topics
+                </button>
+              </div>
+
+              <div class="schedule-legend">
+                <span><span class="legend-dot" style="background:#c45680;"></span>Non-F2F (Mon / Wed / Fri)</span>
+                <span><span class="legend-dot" style="background:#9e65d6;"></span>F2F (Tue / Thu / Sat)</span>
+                <span><span class="legend-dot" style="background:#4aa377;"></span>Rest / Catch-up (Sun)</span>
+              </div>
+
+              <div id="week-grid" class="week-grid"></div>
+
+              <div id="day-editor" class="day-editor">
+                <div class="day-editor-head">
+                  <strong id="editor-day-title">Edit Monday</strong>
+                  <span style="font-size:12px;color:var(--muted);">Changes save automatically</span>
+                </div>
+                <div class="day-editor-grid">
+                  <div>
+                    <label for="sched-day-type">Day Type</label>
+                    <select id="sched-day-type">
+                      <option value="Non-F2F">Non-F2F Study Day</option>
+                      <option value="F2F">F2F / Review Center</option>
+                      <option value="Rest">Rest / Light Catch-up</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sched-primary">Primary Subject</label>
+                    <select id="sched-primary">
+                      <option value="MATH">MATH</option>
+                      <option value="GEAS">GEAS</option>
+                      <option value="ELECS">ELECS</option>
+                      <option value="ESAT">ESAT</option>
+                      <option value="ECT">ECT</option>
+                      <option value="ALL">All 5 Subjects (Mock)</option>
+                      <option value="REST">Rest / Catch-up</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sched-secondary">2nd Subject (Optional)</label>
+                    <select id="sched-secondary">
+                      <option value="NONE">None</option>
+                      <option value="MATH">MATH</option>
+                      <option value="GEAS">GEAS</option>
+                      <option value="ELECS">ELECS</option>
+                      <option value="ESAT">ESAT</option>
+                      <option value="ECT">ECT</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="sched-task-type">Reminder Focus</label>
+                    <select id="sched-task-type">
+                      <option value="notes_and_exam">Notes + Practice Exam</option>
+                      <option value="notes">Do Notes &amp; Concept Review</option>
+                      <option value="exam">Do Practice Exam / Drills</option>
+                      <option value="light">Light Flashcards / Rest</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Quick Links -->
+          <section id="quick-links" aria-labelledby="links-title">
+            <div class="section-heading">
+              <h2 id="links-title">Quick Links</h2>
+              <p>Your go-to study resources</p>
+            </div>
+            <div class="links-grid" id="links-grid"></div>
+          </section>
+
+          <!-- Subject Courses & Non-F2F Study Focus -->
+          <section id="study-focus" aria-labelledby="focus-title">
+            <div class="section-heading">
+              <h2 id="focus-title">Courses &amp; Non-F2F Study Focus</h2>
+              <p>Check off finished courses so Today’s Reminder automatically advances to the next topic</p>
+            </div>
+            <div class="filter-pills" id="subject-filter-pills" role="tablist" aria-label="Filter subjects">
+              <button type="button" class="pill-btn active" data-filter="ALL">All (5 • 43 courses)</button>
+              <button type="button" class="pill-btn" data-filter="MATH">MATH (8)</button>
+              <button type="button" class="pill-btn" data-filter="GEAS">GEAS (11)</button>
+              <button type="button" class="pill-btn" data-filter="ELECS">ELECS (9)</button>
+              <button type="button" class="pill-btn" data-filter="ESAT">ESAT (6)</button>
+              <button type="button" class="pill-btn" data-filter="ECT">ECT (9)</button>
+            </div>
+            <div class="subject-list" id="subject-list"></div>
+          </section>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="side" aria-label="Study overview">
+          <section class="panel" aria-labelledby="progress-title">
+            <h2 id="progress-title">Course Progress</h2>
+            <div id="progress-count" class="progress-count">0 / 43</div>
+            <p class="progress-caption">courses checked off</p>
+            <div id="progress-track" class="track" role="progressbar" aria-label="Courses completed" aria-valuemin="0" aria-valuemax="43" aria-valuenow="0">
+              <div id="progress-fill" class="fill"></div>
+            </div>
+            <ul id="progress-list" class="progress-list"></ul>
+          </section>
+
+          <section class="panel note-panel" aria-labelledby="backup-title">
+            <div class="note-icon">
+              <i data-lucide="sparkles"></i>
+            </div>
+            <h2 id="backup-title">Saved &amp; GitHub-ready</h2>
+            <p>Your course checkmarks, schedule, links, and study notes save automatically in this browser. Export a backup anytime to move your progress between devices.</p>
+            <div class="backup-actions">
+              <button type="button" id="export-btn" class="button button-soft">
+                <i data-lucide="download"></i> Export Backup
+              </button>
+              <label class="button button-soft file-btn">
+                <i data-lucide="upload"></i> Import
+                <input id="import-input" type="file" accept=".json,application/json" />
+              </label>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer>One step at a time, Euanne. You’ve got this! ♡</footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Saved!</div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "euanne_board_exam_dashboard_v3";
+
+      const LINKS = [
+        { key: "link_lms", title: "LMS", icon: "layout-dashboard", placeholder: "Add LMS link", defaultUrl: "https://lms.smartedgereview.com/exams" },
+        { key: "link_schedules", title: "Schedules", icon: "calendar-days", placeholder: "Add schedules link", defaultUrl: "" },
+        { key: "link_books", title: "Books for studying", icon: "book-open", placeholder: "Add books link", defaultUrl: "https://drive.google.com/drive/folders/1bYMot--eKFd7i88uyg3UCwfUHxoejhgJ" },
+        { key: "link_materials", title: "Learning materials / reviewers", icon: "files", placeholder: "Add materials link", defaultUrl: "" }
+      ];
+
+      const SUBJECTS = [
+        {
+          code: "MATH",
+          subtitle: "Mathematics",
+          courses: [
+            "Differential Calculus",
+            "Integral Calculus",
+            "Differential Equations",
+            "Advanced ECE Mathematics",
+            "Feedback and Control Systems",
+            "Engineering Data Analysis",
+            "Electromagnetics",
+            "Signals Spectra and Signal Processing"
+          ]
+        },
+        {
+          code: "GEAS",
+          subtitle: "General Engineering & Applied Sciences",
+          courses: [
+            "Chemistry for Engineers",
+            "Physics for Engineers",
+            "Engineering Economics",
+            "Engineering Management",
+            "Technopreneurship 101",
+            "Physics 2",
+            "Materials Science and Engineering",
+            "Computer Programming",
+            "Environment Science and Engineering",
+            "ECE Laws, Contracts, Ethics, Standards & Safety",
+            "CAD"
+          ]
+        },
+        {
+          code: "ELECS",
+          subtitle: "Electronics Engineering",
+          courses: [
+            "DC Circuits",
+            "AC Circuits",
+            "Electromagnetics",
+            "Electronic Devices and Circuits",
+            "Electronic Circuit Analysis and Design",
+            "Electronic Systems and Design",
+            "Logic Circuits and Switching Theory",
+            "Microprocessor & Microcontroller",
+            "Feedback and Control Systems"
+          ]
+        },
+        {
+          code: "ESAT",
+          subtitle: "Communications",
+          courses: [
+            "Principle of Communications",
+            "Digital Communications",
+            "Data Communication",
+            "Electronic System and Design",
+            "Transmission and Antenna System",
+            "Signal, Spectra, Signal Processing"
+          ]
+        },
+        {
+          code: "ECT",
+          subtitle: "Electronics Technician",
+          courses: [
+            "Basic Mathematics",
+            "Ohm's Law",
+            "Electronic/Electrical Machine or Equipment",
+            "Test Equipment",
+            "Electronic/Electrical Component",
+            "Maintenance and Repair",
+            "Philippine Electronics Code",
+            "Philippine Electrical Code",
+            "Republic Act No. 9292 – Electronics Engineering Law of 2004"
+          ]
+        }
+      ];
+
+      const TOTAL_COURSES = SUBJECTS.reduce((sum, s) => sum + s.courses.length, 0);
+
+      const DAYS = [
+        { key: "mon", short: "Mon", full: "Monday", jsDay: 1 },
+        { key: "tue", short: "Tue", full: "Tuesday", jsDay: 2 },
+        { key: "wed", short: "Wed", full: "Wednesday", jsDay: 3 },
+        { key: "thu", short: "Thu", full: "Thursday", jsDay: 4 },
+        { key: "fri", short: "Fri", full: "Friday", jsDay: 5 },
+        { key: "sat", short: "Sat", full: "Saturday", jsDay: 6 },
+        { key: "sun", short: "Sun", full: "Sunday", jsDay: 0 }
+      ];
+
+      const TASK_TYPE_LABELS = {
+        notes_and_exam: "Notes + Practice Exam",
+        notes: "Notes & Concept Review",
+        exam: "Practice Exam / Drills",
+        light: "Light Review / Rest"
+      };
+
+      function getTodayKey() {
+        const jsDay = new Date().getDay();
+        const found = DAYS.find((d) => d.jsDay === jsDay);
+        return found ? found.key : "mon";
+      }
+
+      function getTodayIsoDate() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      // Honors Euanne's exact schedule: F2F = Tue/Thu/Sat, Non-F2F = Mon/Wed/Fri, Sun = Rest
+      function defaultSchedule() {
+        return {
+          mon: { dayType: "Non-F2F", primary: "MATH", secondary: "GEAS", taskType: "notes_and_exam" },
+          tue: { dayType: "F2F", primary: "ELECS", secondary: "NONE", taskType: "notes" },
+          wed: { dayType: "Non-F2F", primary: "ELECS", secondary: "ESAT", taskType: "notes_and_exam" },
+          thu: { dayType: "F2F", primary: "ESAT", secondary: "NONE", taskType: "notes" },
+          fri: { dayType: "Non-F2F", primary: "GEAS", secondary: "ECT", taskType: "notes_and_exam" },
+          sat: { dayType: "F2F", primary: "ALL", secondary: "NONE", taskType: "exam" },
+          sun: { dayType: "Rest", primary: "ECT", secondary: "NONE", taskType: "light" }
+        };
+      }
+
+      function defaultState() {
+        const links = {};
+        LINKS.forEach((l) => { links[l.key] = l.defaultUrl || ""; });
+        const subjects = {};
+        SUBJECTS.forEach((s) => {
+          subjects[s.code] = {
+            focus: "",
+            practice_exam: "",
+            notes: "",
+            completed: false,
+            doneCourses: []
+          };
+        });
+        return {
+          examDate: "",
+          links,
+          subjects,
+          schedule: defaultSchedule(),
+          dailyChecksDate: getTodayIsoDate(),
+          dailyChecks: {}
+        };
+      }
+
+      function loadState() {
+        const base = defaultState();
+        try {
+          const raw =
+            localStorage.getItem(STORAGE_KEY) ||
+            localStorage.getItem("euanne_board_exam_dashboard_v2") ||
+            localStorage.getItem("euanne_board_exam_dashboard_v1");
+          if (!raw) return base;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            base.examDate = typeof parsed.examDate === "string" ? parsed.examDate : "";
+            if (parsed.links && typeof parsed.links === "object") {
+              LINKS.forEach((l) => {
+                if (typeof parsed.links[l.key] === "string" && parsed.links[l.key].trim() !== "") {
+                  base.links[l.key] = parsed.links[l.key];
+                }
+              });
+            }
+            if (parsed.subjects && typeof parsed.subjects === "object") {
+              SUBJECTS.forEach((s) => {
+                const saved = parsed.subjects[s.code];
+                if (saved && typeof saved === "object") {
+                  base.subjects[s.code] = {
+                    focus: String(saved.focus || ""),
+                    practice_exam: String(saved.practice_exam || ""),
+                    notes: String(saved.notes || ""),
+                    completed: Boolean(saved.completed),
+                    doneCourses: Array.isArray(saved.doneCourses) ? saved.doneCourses.filter((c) => s.courses.includes(c)) : []
+                  };
+                }
+              });
+            }
+            if (parsed.schedule && typeof parsed.schedule === "object") {
+              DAYS.forEach((d) => {
+                const sd = parsed.schedule[d.key];
+                if (sd && typeof sd === "object") {
+                  base.schedule[d.key] = {
+                    dayType: String(sd.dayType || base.schedule[d.key].dayType),
+                    primary: String(sd.primary || base.schedule[d.key].primary),
+                    secondary: String(sd.secondary || base.schedule[d.key].secondary),
+                    taskType: String(sd.taskType || base.schedule[d.key].taskType)
+                  };
+                }
+              });
+            }
+            const todayIso = getTodayIsoDate();
+            if (parsed.dailyChecksDate === todayIso && parsed.dailyChecks && typeof parsed.dailyChecks === "object") {
+              base.dailyChecksDate = todayIso;
+              base.dailyChecks = parsed.dailyChecks;
+            }
+          }
+        } catch (e) {
+          // Safe fallback when storage is restricted
+        }
+        return base;
+      }
+
+      let state = loadState();
+      let activeFilter = "ALL";
+      let selectedDayKey = getTodayKey();
+      let toastTimer = null;
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Safe fallback when storage is restricted
+        }
+      }
+
+      function showToast(text) {
+        const el = document.getElementById("toast");
+        el.textContent = text;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, (c) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[c]));
+      }
+
+      function getNextPendingCourse(code) {
+        const subObj = SUBJECTS.find((s) => s.code === code);
+        if (!subObj) return null;
+        const done = new Set((state.subjects[code] && state.subjects[code].doneCourses) || []);
+        const next = subObj.courses.find((c) => !done.has(c));
+        return next || null;
+      }
+
+      function buildUI() {
+        // Quick Links Cards
+        document.getElementById("links-grid").innerHTML = LINKS.map((l) => `
+          <article class="card link-card" data-key="${l.key}">
+            <div class="link-top">
+              <span class="icon-box"><i data-lucide="${l.icon}"></i></span>
+              <h3>${escapeHtml(l.title)}</h3>
+            </div>
+            <form class="link-form">
+              <label for="${l.key}-url">${escapeHtml(l.placeholder)}</label>
+              <input id="${l.key}-url" type="url" placeholder="https://…" autocomplete="url" />
+              <div class="actions">
+                <button class="button" type="submit"><i data-lucide="save"></i> Save link</button>
+                <a class="text-link open-link" target="_blank" rel="noopener noreferrer" hidden>Open link <i data-lucide="arrow-up-right"></i></a>
+              </div>
+              <p class="message" role="status"></p>
+            </form>
+          </article>
+        `).join("");
+
+        // Subject Cards with Exact SmartEdge LMS Courses
+        document.getElementById("subject-list").innerHTML = SUBJECTS.map((s) => `
+          <article class="card subject-card" data-key="${s.code}">
+            <div class="subject-header">
+              <div class="subject-title">
+                <span class="subject-dot"></span>
+                <div>
+                  <h3>${s.code}</h3>
+                  <div class="subject-subtitle">${escapeHtml(s.subtitle)}</div>
+                </div>
+              </div>
+              <span class="subject-status-tag">0 / ${s.courses.length} done</span>
+            </div>
+
+            <div class="course-box">
+              <div class="course-box-head">
+                <span>LMS Courses Checklist</span>
+                <span class="course-progress-label" data-course-count="${s.code}">0 / ${s.courses.length}</span>
+              </div>
+              <div class="course-mini-track">
+                <div class="course-mini-fill" data-course-bar="${s.code}" style="width:0%"></div>
+              </div>
+              <div class="course-grid">
+                ${s.courses.map((course, idx) => `
+                  <label class="course-item" data-course-label="${s.code}|${idx}">
+                    <input type="checkbox" data-course-toggle="${s.code}|${idx}" />
+                    <span>${escapeHtml(course)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <form class="subject-form">
+              <div class="subject-fields">
+                <div>
+                  <label for="${s.code}-focus">Custom focus note (optional override)</label>
+                  <input id="${s.code}-focus" name="focus" type="text" placeholder="Auto-uses next unchecked course if blank" />
+                </div>
+                <div>
+                  <label for="${s.code}-exam">Practice exam to do</label>
+                  <input id="${s.code}-exam" name="practice_exam" type="text" placeholder="e.g., 50-item SmartEdge drill" />
+                </div>
+                <div class="notes-field">
+                  <label for="${s.code}-notes">Notes to complete / review</label>
+                  <textarea id="${s.code}-notes" name="notes" placeholder="Write topics to summarize, formula sheets, or reminders..."></textarea>
+                </div>
+              </div>
+              <div class="subject-footer">
+                <label class="check-label" for="${s.code}-complete">
+                  <input id="${s.code}-complete" name="completed" type="checkbox" />
+                  Mark all of ${s.code} complete
+                </label>
+                <button class="button" type="submit"><i data-lucide="save"></i> Save notes</button>
+              </div>
+              <p class="message" role="status"></p>
+            </form>
+          </article>
+        `).join("");
+
+        // Sidebar progress list
+        document.getElementById("progress-list").innerHTML = SUBJECTS.map((s) => `
+          <li data-progress="${s.code}">
+            <span>${s.code}</span>
+            <span class="progress-list-right">
+              <span class="progress-list-count" data-side-count="${s.code}">0/${s.courses.length}</span>
+              <span class="status-dot"></span>
+            </span>
+          </li>
+        `).join("");
+
+        // Attach link & subject form handlers
+        document.querySelectorAll(".link-form").forEach((form) => {
+          form.addEventListener("submit", handleLinkSave);
+        });
+        document.querySelectorAll(".subject-form").forEach((form) => {
+          form.addEventListener("submit", handleSubjectSave);
+          const checkbox = form.querySelector('input[name="completed"]');
+          checkbox.addEventListener("change", () => {
+            const code = form.closest("[data-key]").dataset.key;
+            const subObj = SUBJECTS.find((s) => s.code === code);
+            state.subjects[code].completed = checkbox.checked;
+            if (checkbox.checked && subObj) {
+              state.subjects[code].doneCourses = [...subObj.courses];
+            }
+            persistState();
+            renderState();
+            showToast(checkbox.checked ? `${code} marked complete ✨` : `${code} set to in progress`);
+          });
+        });
+
+        // Attach course checkbox handler via delegation
+        document.getElementById("subject-list").addEventListener("change", (e) => {
+          const attr = e.target.getAttribute("data-course-toggle");
+          if (!attr) return;
+          const [code, idxStr] = attr.split("|");
+          const subObj = SUBJECTS.find((s) => s.code === code);
+          if (!subObj) return;
+          const courseName = subObj.courses[Number(idxStr)];
+          const set = new Set(state.subjects[code].doneCourses || []);
+          if (e.target.checked) set.add(courseName);
+          else set.delete(courseName);
+          state.subjects[code].doneCourses = [...set];
+          state.subjects[code].completed = set.size === subObj.courses.length;
+          persistState();
+          renderState();
+          showToast(e.target.checked ? `Completed: ${courseName}` : `Unchecked: ${courseName}`);
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function buildReminderItemsForDay(dayKey) {
+        const plan = state.schedule[dayKey] || defaultSchedule().mon;
+        const items = [];
+
+        if (plan.primary === "REST") {
+          items.push({
+            id: `${dayKey}_rest`,
+            subject: "REST",
+            mode: "Recharge",
+            course: "Self-care",
+            text: "Take a well-deserved break or skim light flashcards for 20 minutes."
+          });
+          return items;
+        }
+
+        if (plan.primary === "ALL") {
+          const nextBySub = SUBJECTS
+            .map((s) => {
+              const next = getNextPendingCourse(s.code);
+              return next ? `${s.code}: ${next}` : null;
+            })
+            .filter(Boolean)
+            .slice(0, 3)
+            .join(" • ");
+
+          items.push({
+            id: `${dayKey}_all_exam`,
+            subject: "ALL 5",
+            mode: plan.dayType === "F2F" ? "F2F Mock / Review" : "Practice Exam",
+            course: "Mixed Diagnostic",
+            text: plan.dayType === "F2F"
+              ? "Attend Saturday F2F session / review center mock exam across MATH, GEAS, ELECS, ESAT & ECT."
+              : "Take a mixed diagnostic practice exam covering MATH, GEAS, ELECS, ESAT & ECT."
+          });
+          items.push({
+            id: `${dayKey}_all_notes`,
+            subject: "ALL 5",
+            mode: "Do Notes",
+            course: "Mistake Log",
+            text: nextBySub
+              ? `Update notes on missed questions & preview next topics (${nextBySub}).`
+              : "Review wrong answers and update your formula / concept notes."
+          });
+          return items;
+        }
+
+        const daySubjects = [plan.primary];
+        if (plan.secondary && plan.secondary !== "NONE" && plan.secondary !== plan.primary) {
+          daySubjects.push(plan.secondary);
+        }
+
+        daySubjects.forEach((code) => {
+          const subData = state.subjects[code] || { focus: "", practice_exam: "", notes: "" };
+          const nextCourse = getNextPendingCourse(code);
+          const topicLabel = subData.focus || nextCourse || "All courses done — mixed review!";
+
+          if (plan.taskType === "notes" || plan.taskType === "notes_and_exam") {
+            const noteDetail = subData.notes
+              ? `Do your ${code} notes: ${subData.notes} (Topic: ${topicLabel})`
+              : plan.dayType === "F2F"
+                ? `Review & clean up your ${code} F2F lecture notes for: ${topicLabel}`
+                : `Write & study your ${code} notes and formulas for: ${topicLabel}`;
+            items.push({
+              id: `${dayKey}_${code}_notes`,
+              subject: code,
+              mode: plan.dayType === "F2F" ? "F2F Notes" : "Do Notes",
+              course: topicLabel,
+              text: noteDetail
+            });
+          }
+
+          if (plan.taskType === "exam" || plan.taskType === "notes_and_exam") {
+            const examDetail = subData.practice_exam
+              ? `Do your ${code} practice exam: ${subData.practice_exam} (${topicLabel})`
+              : `Answer a SmartEdge LMS ${code} practice exam on: ${topicLabel}`;
+            items.push({
+              id: `${dayKey}_${code}_exam`,
+              subject: code,
+              mode: "Practice Exam",
+              course: topicLabel,
+              text: examDetail
+            });
+          }
+
+          if (plan.taskType === "light") {
+            items.push({
+              id: `${dayKey}_${code}_light`,
+              subject: code,
+              mode: "Light Review",
+              course: topicLabel,
+              text: subData.notes
+                ? `Lightly skim your ${code} notes: ${subData.notes}`
+                : `Lightly review flashcards & key concepts for: ${topicLabel}`
+            });
+          }
+        });
+
+        return items;
+      }
+
+      function renderTodayAndSchedule() {
+        const todayKey = getTodayKey();
+        const viewDayObj = DAYS.find((d) => d.key === selectedDayKey) || DAYS[0];
+        const plan = state.schedule[selectedDayKey];
+        const isViewingToday = selectedDayKey === todayKey;
+
+        // Spotlight Reminder Card
+        document.getElementById("today-day-label").textContent = isViewingToday
+          ? `Today • ${viewDayObj.full}`
+          : `Preview • ${viewDayObj.full}`;
+
+        const typeTag = document.getElementById("today-type-tag");
+        if (plan.dayType === "Non-F2F") {
+          typeTag.textContent = "Non-F2F Study Day";
+          typeTag.className = "day-type-tag";
+        } else if (plan.dayType === "F2F") {
+          typeTag.textContent = "F2F / Review Center Day";
+          typeTag.className = "day-type-tag is-f2f";
+        } else {
+          typeTag.textContent = "Rest / Light Catch-up";
+          typeTag.className = "day-type-tag is-rest";
+        }
+
+        const subSummary =
+          plan.primary === "REST"
+            ? "Rest & Recharge"
+            : plan.primary === "ALL"
+              ? "All 5 Subjects (Full Review)"
+              : plan.secondary && plan.secondary !== "NONE" && plan.secondary !== plan.primary
+                ? `${plan.primary} + ${plan.secondary}`
+                : plan.primary;
+
+        const actionLabel = TASK_TYPE_LABELS[plan.taskType] || "Study Session";
+        document.getElementById("today-headline").textContent = `${subSummary} — ${actionLabel}`;
+        document.getElementById("today-subtext").textContent = isViewingToday
+          ? "Auto-synced to your next unchecked course topic. Check off each reminder as you finish!"
+          : `Previewing ${viewDayObj.full}'s plan. Click the dropdowns below to customize.`;
+
+        const items = buildReminderItemsForDay(selectedDayKey);
+        const listEl = document.getElementById("today-reminder-list");
+        listEl.innerHTML = items.map((item) => {
+          const checked = Boolean(state.dailyChecks[item.id]);
+          return `
+            <label class="reminder-item ${checked ? "is-done" : ""}">
+              <span class="reminder-left">
+                <input type="checkbox" data-reminder-check="${escapeHtml(item.id)}" ${checked ? "checked" : ""} />
+                <span>
+                  <span class="reminder-subject-chip">${escapeHtml(item.subject)}</span>
+                  <span class="reminder-mode-chip">${escapeHtml(item.mode)}</span>
+                  ${item.course ? `<span class="reminder-course-chip">${escapeHtml(item.course)}</span>` : ""}
+                  <span class="reminder-text" style="display:block;">${escapeHtml(item.text)}</span>
+                </span>
+              </span>
+            </label>
+          `;
+        }).join("");
+
+        // Keep LMS shortcut synced with saved LMS URL
+        const lmsBtn = document.getElementById("open-lms-shortcut");
+        const lmsUrl = state.links.link_lms || "https://lms.smartedgereview.com/exams";
+        if (/^https?:\/\/\S+$/i.test(lmsUrl)) {
+          lmsBtn.href = lmsUrl;
+          lmsBtn.hidden = false;
+        } else {
+          lmsBtn.hidden = true;
+        }
+
+        // Week Grid
+        const weekGrid = document.getElementById("week-grid");
+        weekGrid.innerHTML = DAYS.map((d) => {
+          const p = state.schedule[d.key];
+          const isToday = d.key === todayKey;
+          const isSelected = d.key === selectedDayKey;
+          const typeCls = p.dayType === "F2F" ? "is-f2f" : p.dayType === "Rest" ? "is-rest" : "";
+          const subsText =
+            p.primary === "REST"
+              ? "Rest"
+              : p.primary === "ALL"
+                ? "All 5"
+                : p.secondary && p.secondary !== "NONE" && p.secondary !== p.primary
+                  ? `${p.primary} / ${p.secondary}`
+                  : p.primary;
+          const miniTask =
+            p.taskType === "notes_and_exam"
+              ? "Notes + Exam"
+              : p.taskType === "notes"
+                ? "Notes"
+                : p.taskType === "exam"
+                  ? "Practice Exam"
+                  : "Light";
+
+          return `
+            <button type="button" class="day-tile ${typeCls} ${isSelected ? "is-selected" : ""} ${isToday ? "is-today" : ""}" data-select-day="${d.key}">
+              <span class="day-name">${d.short}</span>
+              ${isToday ? '<span class="day-today-dot">Today</span>' : `<span class="day-mode-mini">${escapeHtml(p.dayType)}</span>`}
+              <span class="day-subs">${escapeHtml(subsText)}</span>
+              <span class="day-task-mini">${escapeHtml(miniTask)}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Day Editor Inputs
+        document.getElementById("editor-day-title").textContent = `Edit ${viewDayObj.full} Schedule`;
+        document.getElementById("sched-day-type").value = plan.dayType;
+        document.getElementById("sched-primary").value = plan.primary;
+        document.getElementById("sched-secondary").value = plan.secondary;
+        document.getElementById("sched-task-type").value = plan.taskType;
+      }
+
+      function renderCountdown() {
+        const input = document.getElementById("exam-date-input");
+        const valEl = document.getElementById("countdown-value");
+        input.value = state.examDate || "";
+        if (!state.examDate) {
+          valEl.textContent = "Set exam date";
+          return;
+        }
+        const parts = state.examDate.split("-");
+        if (parts.length !== 3) {
+          valEl.textContent = "Set exam date";
+          return;
+        }
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        const diff = Math.ceil((target.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+        if (diff > 1) valEl.textContent = `${diff} days left`;
+        else if (diff === 1) valEl.textContent = "1 day left!";
+        else if (diff === 0) valEl.textContent = "Exam Day! ✨";
+        else valEl.textContent = `${Math.abs(diff)} days ago`;
+      }
+
+      function renderState() {
+        renderCountdown();
+        renderTodayAndSchedule();
+
+        // Links
+        LINKS.forEach((l) => {
+          const card = document.querySelector(`[data-key="${l.key}"]`);
+          const url = state.links[l.key] || "";
+          card.querySelector("input").value = url;
+          const open = card.querySelector(".open-link");
+          const valid = /^https?:\/\/\S+$/i.test(url);
+          open.hidden = !valid;
+          if (valid) open.href = url;
+          else open.removeAttribute("href");
+        });
+
+        // Subjects & Course Checklists
+        let totalDone = 0;
+        SUBJECTS.forEach((s) => {
+          const card = document.querySelector(`[data-key="${s.code}"]`);
+          const rec = state.subjects[s.code];
+          const doneSet = new Set(rec.doneCourses || []);
+          const doneNum = s.courses.filter((c) => doneSet.has(c)).length;
+          totalDone += doneNum;
+          const pctSub = s.courses.length > 0 ? Math.round((doneNum / s.courses.length) * 100) : 0;
+
+          card.querySelector('[name="focus"]').value = rec.focus || "";
+          card.querySelector('[name="practice_exam"]').value = rec.practice_exam || "";
+          card.querySelector('[name="notes"]').value = rec.notes || "";
+          card.querySelector('[name="completed"]').checked = Boolean(rec.completed) || doneNum === s.courses.length;
+
+          const isComplete = doneNum === s.courses.length || Boolean(rec.completed);
+          card.classList.toggle("is-complete", isComplete);
+          card.querySelector(".subject-status-tag").textContent = isComplete
+            ? "Completed ♡"
+            : `${doneNum} / ${s.courses.length} done`;
+
+          card.querySelector(`[data-course-count="${s.code}"]`).textContent = `${doneNum} / ${s.courses.length} (${pctSub}%)`;
+          card.querySelector(`[data-course-bar="${s.code}"]`).style.width = `${pctSub}%`;
+
+          s.courses.forEach((course, idx) => {
+            const cb = card.querySelector(`[data-course-toggle="${s.code}|${idx}"]`);
+            const lbl = card.querySelector(`[data-course-label="${s.code}|${idx}"]`);
+            const checked = doneSet.has(course);
+            if (cb) cb.checked = checked;
+            if (lbl) lbl.classList.toggle("is-done", checked);
+          });
+
+          // Filter visibility
+          card.style.display = activeFilter === "ALL" || activeFilter === s.code ? "" : "none";
+
+          // Sidebar progress list
+          document.querySelector(`[data-side-count="${s.code}"]`).textContent = `${doneNum}/${s.courses.length}`;
+          const dot = document.querySelector(`[data-progress="${s.code}"] .status-dot`);
+          dot.classList.toggle("done", isComplete);
+          dot.innerHTML = isComplete ? '<i data-lucide="check"></i>' : "";
+        });
+
+        document.getElementById("progress-count").textContent = `${totalDone} / ${TOTAL_COURSES}`;
+        const pct = TOTAL_COURSES > 0 ? Math.round((totalDone / TOTAL_COURSES) * 100) : 0;
+        document.getElementById("progress-fill").style.width = `${pct}%`;
+        document.getElementById("progress-track").setAttribute("aria-valuenow", String(totalDone));
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function handleLinkSave(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const key = form.closest("[data-key]").dataset.key;
+        const status = form.querySelector(".message");
+        const raw = form.querySelector("input").value.trim();
+
+        if (raw && !/^https?:\/\/\S+$/i.test(raw)) {
+          status.textContent = "Please enter a full URL starting with http:// or https://";
+          return;
+        }
+        state.links[key] = raw;
+        persistState();
+        renderState();
+        status.textContent = raw ? "Link saved!" : "Link cleared.";
+        showToast(raw ? "Link saved ♡" : "Link removed");
+      }
+
+      function handleSubjectSave(event) {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const code = form.closest("[data-key]").dataset.key;
+        const status = form.querySelector(".message");
+
+        state.subjects[code].focus = form.elements.focus.value.trim();
+        state.subjects[code].practice_exam = form.elements.practice_exam.value.trim();
+        state.subjects[code].notes = form.elements.notes.value.trim();
+        state.subjects[code].completed = form.elements.completed.checked;
+        persistState();
+        renderState();
+        status.textContent = "Notes saved & synced to Today’s Reminder!";
+        showToast(`${code} notes saved ✨`);
+      }
+
+      // Today's Reminder Checkboxes
+      document.getElementById("today-reminder-list").addEventListener("change", (e) => {
+        const id = e.target.getAttribute("data-reminder-check");
+        if (!id) return;
+        state.dailyChecksDate = getTodayIsoDate();
+        state.dailyChecks[id] = e.target.checked;
+        persistState();
+        renderTodayAndSchedule();
+        showToast(e.target.checked ? "Nice job! Checked off ♡" : "Reminder unchecked");
+      });
+
+      // Week Grid Day Selection
+      document.getElementById("week-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-select-day]");
+        if (!btn) return;
+        selectedDayKey = btn.getAttribute("data-select-day");
+        renderTodayAndSchedule();
+        if (window.lucide) lucide.createIcons();
+      });
+
+      // Day Editor Changes
+      function updateSelectedDaySchedule() {
+        state.schedule[selectedDayKey] = {
+          dayType: document.getElementById("sched-day-type").value,
+          primary: document.getElementById("sched-primary").value,
+          secondary: document.getElementById("sched-secondary").value,
+          taskType: document.getElementById("sched-task-type").value
+        };
+        persistState();
+        renderTodayAndSchedule();
+        if (window.lucide) lucide.createIcons();
+        showToast("Schedule updated ♡");
+      }
+
+      ["sched-day-type", "sched-primary", "sched-secondary", "sched-task-type"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", updateSelectedDaySchedule);
+      });
+
+      // Auto-Schedule Next Topics: strictly keeps F2F = Tue/Thu/Sat, Non-F2F = Mon/Wed/Fri, Sun = Rest
+      // Prioritizes subjects with the most remaining unchecked courses!
+      document.getElementById("auto-schedule-btn").addEventListener("click", () => {
+        const ranked = [...SUBJECTS]
+          .map((s) => {
+            const doneCount = (state.subjects[s.code].doneCourses || []).length;
+            return { code: s.code, remaining: s.courses.length - doneCount };
+          })
+          .sort((a, b) => b.remaining - a.remaining)
+          .map((item) => item.code);
+
+        const pick = (i) => ranked[i % ranked.length];
+
+        state.schedule = {
+          mon: { dayType: "Non-F2F", primary: pick(0), secondary: pick(1), taskType: "notes_and_exam" },
+          tue: { dayType: "F2F", primary: pick(2), secondary: "NONE", taskType: "notes" },
+          wed: { dayType: "Non-F2F", primary: pick(2), secondary: pick(3), taskType: "notes_and_exam" },
+          thu: { dayType: "F2F", primary: pick(3), secondary: "NONE", taskType: "notes" },
+          fri: { dayType: "Non-F2F", primary: pick(4), secondary: pick(0), taskType: "notes_and_exam" },
+          sat: { dayType: "F2F", primary: "ALL", secondary: "NONE", taskType: "exam" },
+          sun: { dayType: "Rest", primary: pick(4), secondary: "NONE", taskType: "light" }
+        };
+        persistState();
+        renderTodayAndSchedule();
+        if (window.lucide) lucide.createIcons();
+        showToast("Auto-scheduled around your Mon/Wed/Fri & Tue/Thu/Sat week ✨");
+      });
+
+      // Exam Date
+      document.getElementById("exam-date-input").addEventListener("change", (e) => {
+        state.examDate = e.target.value;
+        persistState();
+        renderCountdown();
+        showToast("Exam date updated");
+      });
+
+      // Subject Filter Pills
+      document.getElementById("subject-filter-pills").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        activeFilter = btn.getAttribute("data-filter");
+        document.querySelectorAll("#subject-filter-pills .pill-btn").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+        });
+        renderState();
+      });
+
+      // Export & Import JSON Backup
+      document.getElementById("export-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "euanne-study-dashboard-backup.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("Backup downloaded ♡");
+      });
+
+      document.getElementById("import-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (parsed && parsed.links && parsed.subjects) {
+              const fresh = defaultState();
+              fresh.examDate = typeof parsed.examDate === "string" ? parsed.examDate : "";
+              LINKS.forEach((l) => {
+                if (typeof parsed.links[l.key] === "string" && parsed.links[l.key].trim() !== "") {
+                  fresh.links[l.key] = parsed.links[l.key];
+                }
+              });
+              SUBJECTS.forEach((s) => {
+                const sub = parsed.subjects[s.code];
+                if (sub && typeof sub === "object") {
+                  fresh.subjects[s.code] = {
+                    focus: String(sub.focus || ""),
+                    practice_exam: String(sub.practice_exam || ""),
+                    notes: String(sub.notes || ""),
+                    completed: Boolean(sub.completed),
+                    doneCourses: Array.isArray(sub.doneCourses) ? sub.doneCourses.filter((c) => s.courses.includes(c)) : []
+                  };
+                }
+              });
+              if (parsed.schedule && typeof parsed.schedule === "object") {
+                DAYS.forEach((d) => {
+                  const sd = parsed.schedule[d.key];
+                  if (sd && typeof sd === "object") {
+                    fresh.schedule[d.key] = {
+                      dayType: String(sd.dayType || fresh.schedule[d.key].dayType),
+                      primary: String(sd.primary || fresh.schedule[d.key].primary),
+                      secondary: String(sd.secondary || fresh.schedule[d.key].secondary),
+                      taskType: String(sd.taskType || fresh.schedule[d.key].taskType)
+                    };
+                  }
+                });
+              }
+              state = fresh;
+              persistState();
+              renderState();
+              showToast("Backup restored ✨");
+            } else {
+              showToast("Invalid backup file");
+            }
+          } catch (err) {
+            showToast("Could not read JSON file");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      buildUI();
+      renderState();
+    })();
+  </script>
+</body>
+</html>
